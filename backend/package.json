@@ -13,6 +13,7 @@
     "build": "tsup src --format esm",
     "production": "npm i && npm run build",
     "start": "node dist/app.js",
+    "test": "vitest run",
     "generate": "pnpx prisma generate",
     "migrate": "pnpx prisma migrate",
     "studio": "pnpx prisma studio"
@@ -45,7 +46,8 @@
     "ts-node": "^10.9.2",
     "tsup": "^8.5.0",
     "tsx": "^4.19.4",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
   },
   "dependencies": {
     "@fastify/cookie": "^11.0.2",

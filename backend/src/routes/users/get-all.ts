@@ -1,4 +1,4 @@
-import { OperatorSchema } from "@/schemas/operator";
+import { OperatorResponseSchema } from "@/schemas/operator";
 
 import { OperatorService } from "@/services/operator";
 import type { FastifyTypedInstance } from "@/@types/fastify";
@@ -12,7 +12,7 @@ export function getAllOperators(app: FastifyTypedInstance) {
         summary: "Retrieve all operators",
         tags: ["Operator"],
         response: {
-          200: OperatorSchema.array(),
+          200: OperatorResponseSchema.array(),
         },
       },
     },

@@ -24,7 +24,7 @@ import type { Operator } from "@/@types/operator";
 const FormSchema = z.object({
   username: z.string().min(3),
   name: z.string().min(3),
-  password: z.string().min(8),
+  password: z.string().min(8).or(z.literal("")),
   type: z.enum(["USER", "ADMIN"], {
     errorMap: () => ({ message: "Tipo deve ser USER ou ADMIN" }),
   }),
@@ -44,7 +44,7 @@ export function UpdateOperatorForm({
     defaultValues: {
       username: operator.username,
       name: operator.name,
-      password: operator.password,
+      password: "",
       type: operator.type as "USER" | "ADMIN",
     },
   });
@@ -57,7 +57,7 @@ export function UpdateOperatorForm({
         ...operator,
         name: data.name,
         username: data.username,
-        password: data.password,
+        password: data.password || undefined,
         type: data.type,
       },
       {
@@ -115,7 +115,7 @@ export function UpdateOperatorForm({
           label="Senha"
           className="text-background"
           inputClassName="bg-foreground border-background border-2"
-          placeholder="Digite a senha do usuário"
+          placeholder="Deixe em branco para manter a atual"
         />
         <div>
           <label className="block text-background mb-1" htmlFor="type">

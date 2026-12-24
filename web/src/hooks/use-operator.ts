@@ -1,7 +1,11 @@
 import api from "@/lib/axios";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
-import type { Operator, OperatorCreateInput } from "@/@types/operator";
+import type {
+  Operator,
+  OperatorCreateInput,
+  OperatorUpdateInput,
+} from "@/@types/operator";
 
 export function useGetOperators() {
   return useQuery({
@@ -44,7 +48,7 @@ export function useCreateOperator() {
 export function useUpdateOperator() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (data: Operator) => {
+    mutationFn: async (data: OperatorUpdateInput) => {
       const response = await api.put(`/users/${data.operatorId}`, data);
       return response.data;
     },

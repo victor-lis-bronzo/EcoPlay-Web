@@ -1,4 +1,4 @@
-import { OperatorSchema } from "@/schemas/operator";
+import { OperatorResponseSchema } from "@/schemas/operator";
 
 import { OperatorService } from "@/services/operator";
 import type { FastifyTypedInstance } from "@/@types/fastify";
@@ -16,7 +16,7 @@ export function getOperatorById(app: FastifyTypedInstance) {
           id: z.coerce.number().int(),
         }),
         response: {
-          200: OperatorSchema,
+          200: OperatorResponseSchema,
         },
       },
     },

@@ -6,10 +6,13 @@ import dotenv from "dotenv";
 dotenv.config();
 
 client.on("connect", () => {
-  console.log("🔗 Conectado ao broker MQTT");
-  console.log("✅ Conectado ao broker MQTT");
+  console.log("Conectado ao broker MQTT");
   client.subscribe("controller/+/increment");
   client.subscribe("controller/+/online");
+});
+
+client.on("error", () => {
+  console.error("Falha ao conectar ao broker MQTT");
 });
 
 client.on("message", (topic: string, payload: Buffer) => {

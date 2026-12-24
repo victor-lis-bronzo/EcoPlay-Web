@@ -8,12 +8,14 @@ import type { UpdateOperatorType } from "@/schemas/operator/update";
 export class OperatorService {
   public static async getAllOperators() {
     return await prisma.operator.findMany({
+      omit: { password: true },
       orderBy: [{ status: "asc" }, { type: "desc" }, { name: "asc" }],
     });
   }
 
   public static async getOperatorById(id: number) {
     const operator = await prisma.operator.findUnique({
+      omit: { password: true },
       where: { operatorId: id },
     });
 

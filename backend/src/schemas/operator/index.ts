@@ -14,4 +14,7 @@ export const OperatorSchema = z.object({
   Institution: z.any().optional(), // substitua por um schema InstitutionsSchema se existir
 });
 
+// What the API returns: never the password, not even hashed.
+export const OperatorResponseSchema = OperatorSchema.omit({ password: true });
+
 export type OperatorType = z.infer<typeof OperatorSchema>;

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { OperatorSchema } from "../operator";
+import { OperatorResponseSchema } from "../operator";
 
 export const InstitutionSchema = z.object({
   institutionId: z.number().int(),
@@ -7,7 +7,7 @@ export const InstitutionSchema = z.object({
   status: z.boolean(),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
-  operators: z.array(OperatorSchema).optional(),
+  operators: z.array(OperatorResponseSchema).optional(),
 });
 
 export type InstitutionType = z.infer<typeof InstitutionSchema>;
